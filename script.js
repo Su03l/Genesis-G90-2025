@@ -6,18 +6,34 @@ const dropdowns = document.querySelectorAll(".dropdown");
 hamburger.addEventListener("click", () => {
   navMenu.classList.toggle("active");
 
-  // Make each dropdown link full width and proper height
+  // Toggle each dropdown menu inside nav
   dropdowns.forEach((dropdown) => {
     const menu = dropdown.querySelector(".dropdown-menu");
     if (menu) {
       if (navMenu.classList.contains("active")) {
         menu.style.display = "flex";
+        menu.style.flexDirection = "column";
         menu.style.width = "100%";
       } else {
-        menu.style.display = "";
+        menu.style.display = "none";
       }
     }
   });
+});
+
+// Optional: toggle dropdowns individually on mobile
+dropdowns.forEach((dropdown) => {
+  const link = dropdown.querySelector("a");
+  const menu = dropdown.querySelector(".dropdown-menu");
+  if (link && menu) {
+    link.addEventListener("click", (e) => {
+      if (window.innerWidth <= 768) {
+        // only for mobile
+        e.preventDefault();
+        menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+      }
+    });
+  }
 });
 
 // Contact form handling with custom alert
