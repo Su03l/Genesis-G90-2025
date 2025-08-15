@@ -1,12 +1,30 @@
 // Hamburger menu toggle
 const hamburger = document.getElementById("hamburger-menu");
 const navMenu = document.querySelector(".nav-menu");
+const navLinks = document.querySelectorAll(".nav-link");
 
 // اجعل كل span داخل الهامبرغر قابل للنقر
 const spans = hamburger.querySelectorAll("span");
 spans.forEach((span) => {
   span.addEventListener("click", () => {
     navMenu.classList.toggle("active");
+  });
+});
+
+// Close menu automatically when a link is clicked (mobile)
+navLinks.forEach(link => {
+  link.addEventListener("click", (e) => {
+    // Optional: smooth scroll to section
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute("href"));
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+    
+    // Close the nav menu if open
+    if (navMenu.classList.contains("active")) {
+      navMenu.classList.remove("active");
+    }
   });
 });
 
